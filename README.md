@@ -24,7 +24,7 @@ RESTful multi-tenant SaaS backend powering **TeamNest** — providing tenant-iso
 
 ## Tech Stack
 
-- **Runtime & Framework:** Node.js 22+, Express 5
+- **Runtime & Framework:** Node.js 20+, Express 5
 - **Database:** MongoDB Atlas & Mongoose 9
 - **Authentication:** Firebase Admin SDK (`firebase-admin`)
 - **Payments:** Stripe (`stripe`)
@@ -177,7 +177,7 @@ npm test
 
 ## Deployment on Vercel
 
-1. Import the repository into Vercel and deploy with `vercel.json` (routes all requests to `/api/index.js` with `maxDuration: 30`; `package.json` specifies `"engines": { "node": "22.x" }` required by `firebase-admin`).
+1. Import the repository into Vercel and deploy with `vercel.json` (routes all requests to `/api/index.js` with `maxDuration: 30`).
 2. Set all required environment variables in **Vercel → Project Settings → Environment Variables**, especially:
    - `FRONTEND_URL=https://team-nest-front.vercel.app`
    - `FIREBASE_SERVICE_ACCOUNT_JSON` (Base64-encoded or raw JSON contents of `serviceAccountKey.json`)
