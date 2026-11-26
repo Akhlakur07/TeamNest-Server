@@ -19,7 +19,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: [env.FRONTEND_URL],
+    origin: env.ALLOWED_ORIGINS,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 86400,

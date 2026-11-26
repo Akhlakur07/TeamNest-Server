@@ -1,8 +1,12 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { transporter, transporterType, MAIL_FROM } = require('../config/email');
 
-const PREVIEW_DIR = path.resolve(__dirname, '../preview-emails');
+const PREVIEW_DIR =
+  process.env.VERCEL === '1'
+    ? path.join(os.tmpdir(), 'teamnest-preview-emails')
+    : path.resolve(__dirname, '../preview-emails');
 
 function formatMoney(cents, currency = 'usd') {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cents / 100);
@@ -34,14 +38,17 @@ async function deliver({ to, subject, html, text }) {
 
   if (transporterType === 'preview') {
     const message = typeof info.message === 'string' ? JSON.parse(info.message) : info.message;
-    const file = path.join(
-      PREVIEW_DIR,
-      `mail-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`
-    );
-    fs.mkdirSync(PREVIEW_DIR, { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(message, null, 2));
-    console.log(`[email][preview] "${subject}" -> ${to} (saved ${path.basename(file)})`);
-    return { preview: true, file };
+    const fileName = `mail-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`;
+    const file = path.join(PREVIEW_DIR, fileName);
+    try {
+      fs.mkdirSync(PREVIEW_DIR, { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(message, null, 2));
+      console.log(`[email][preview] "${subject}" -> ${to} (saved ${fileName})`);
+      return { preview: true, file };
+    } catch (fsErr) {
+      console.warn(`[email][preview] "${subject}" -> ${to} (console only: ${fsErr.message})`);
+      return { preview: true, file: null };
+    }
   }
 
   return { preview: false, messageId: info.messageId };

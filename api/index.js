@@ -10,7 +10,11 @@ function ensureDb() {
   if (!dbConnectPromise) {
     mongoose.set('strictQuery', true);
     dbConnectPromise = mongoose
-      .connect(env.MONGO_URI, { dbName: env.DB_NAME })
+      .connect(env.MONGO_URI, {
+        dbName: env.DB_NAME,
+        serverSelectionTimeoutMS: 8000,
+        socketTimeoutMS: 20000,
+      })
       .catch((error) => {
         console.error('[serverless] MongoDB connection error:', error.message);
         throw error;
@@ -23,6 +27,8 @@ function ensureDb() {
 }
 
 const handler = express();
+handler.disable('x-powered-by');
+if (env.TRUST_PROXY) handler.set('trust proxy', 1);
 handler.use(async (req, res, next) => {
   try {
     await ensureDb();

@@ -1,3 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
 .env
-node_modules
+.env.*
+!.env.example
 serviceAccountKey.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime / deploy artifacts
+preview-emails/
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?
